@@ -1,6 +1,6 @@
 # Analytics portfolio
 
-[Explore the Tableau dashboards](https://public.tableau.com/app/profile/andre.khoury/vizzes) · [Run the analysis](#reproduce-the-results) · [Review the data model](portfolio.sql)
+[Explore the Tableau dashboards](https://public.tableau.com/app/profile/andre.khoury/vizzes) · [Run the analysis](#reproduce-the-results) · [Review the data model](portfolio.sql) · [Data dictionaries](#tableau-data-sources)
 
 I use SQL and Python to compare outcomes, check data quality and build Tableau dashboards for product and operations decisions. These seven projects show how I choose a comparison, check the numbers and decide what to investigate next.
 
@@ -15,6 +15,18 @@ I use SQL and Python to compare outcomes, check data quality and build Tableau d
 | [05 · Creator analytics](https://public.tableau.com/views/Short-FormCreatorAnalytics/Short-FormCreatorAnalytics) | **Test two openings.** Among organic 16–30 second videos, result-first hooks led on starts per impression (48.9%) and demos on completions per start (40.4%). Hold topic and length constant. | [Seven-day metrics](05_creator.sql) |
 | [06 · Zillow home values](https://public.tableau.com/views/ZillowHomeValuesbyMetro/ZillowHomeValuesbyMetro) | **Separate price from growth.** In February 2024 Boston led annual growth at 8.1% among the ten largest metros by source rank. Los Angeles had the highest index value. | [Window rankings](06_metro.sql) |
 | [07 · Campus phone usage](https://public.tableau.com/views/CampusPhoneUsageandCoverage/CampusPhoneUsageandCoverage) | **Audit department mapping.** Of 2,513,790 source records, 78.6% lacked department attribution. Use campus totals until coverage improves. | [Weighted coverage](07_campus.sql) |
+
+## Tableau data sources
+
+[Explore all three sources on Tableau Public](https://public.tableau.com/app/profile/andre.khoury/datasources). Each data dictionary includes field definitions, source notes and three Tableau calculations.
+
+| Data dictionary | Coverage | What to investigate |
+| --- | --- | --- |
+| [AI prompt evaluation](https://github.com/andreokhoury/analytics-portfolio/blob/main/tableau-sources/Prompt.md) | 600 simulated case pairs | Which responses went from passing to failing despite the overall gain in pass rate? |
+| [Hotel sales and inventory](https://github.com/andreokhoury/analytics-portfolio/blob/main/tableau-sources/Hotel.md) | 160 products tracked daily in a 2025 simulation | Which high-margin products most often ended the day out of stock? |
+| [NYC yellow taxi operations](https://github.com/andreokhoury/analytics-portfolio/blob/main/tableau-sources/Taxi.md) | 2.86 million trips from NYC TLC public records, January 2024 | How do pickup volume and average base fare vary by hour and zone? |
+
+Each taxi row represents an active combination of date, hour and pickup zone. To calculate the mean base fare across zones, divide total base fares by total trips so busy zones carry their share of the weight.
 
 ## Two methods worth inspecting
 
